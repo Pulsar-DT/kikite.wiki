@@ -2,7 +2,7 @@
 
 Kikite goes beyond playback with karaoke-style synced lyrics, a built-in lyrics authoring tool, in-app tag editing, streaming folder/archive uploads, and native automotive/desktop media integrations.
 
-![Synced Lyrics Editor](https://raw.githubusercontent.com/Pulsar-DT/kikite/main/docs/images/lyrics-editor.jpg)
+![Synced Lyrics Editor](https://raw.githubusercontent.com/Pulsar-DT/kikite/main/docs/images/lyrics-editor.png)
 
 ---
 
@@ -31,7 +31,7 @@ In the [[Visual Layout Editor|Player-Layouts-and-Editor]], the `lyrics` module s
 
 ## Inline Tag Editor, Uploads & Beets Re-Tagging
 
-![Streaming Folder Uploads and Visual Beets Tagger](https://raw.githubusercontent.com/Pulsar-DT/kikite/main/docs/images/tagger-uploads.jpg)
+![Streaming Folder Uploads and Visual Beets Tagger](https://raw.githubusercontent.com/Pulsar-DT/kikite/main/docs/images/tagger-uploads.png)
 
 ### In-App Song, Album & Artist Tag Editor
 When connected to Onzoku, open the context menu on any track, album, or artist to edit metadata tags directly inside Kikite without needing an external desktop tagger.
@@ -60,7 +60,7 @@ Under **Settings → Tagging** (and **Server Admin** for admins):
 
 ## Automotive, Voice & Desktop Media Integrations
 
-![Mobile, Android Auto and Apple CarPlay](https://raw.githubusercontent.com/Pulsar-DT/kikite/main/docs/images/mobile-auto.jpg)
+![Kikite Mobile Home, Album Detail and Queue](https://raw.githubusercontent.com/Pulsar-DT/kikite/main/docs/images/mobile-shell.png)
 
 - **Android Auto & Apple CarPlay:** Glanceable in-car browsing for **Now Playing**, **Quick Picks**, **Playlists**, **Offline Downloads**, and **Library**.
 - **Siri Voice Playback (iOS):** Native `INPlayMediaIntent` integration lets you ask Siri to play tracks, albums, artists, or playlists from your library.
