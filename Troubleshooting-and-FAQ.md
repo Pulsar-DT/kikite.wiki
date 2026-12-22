@@ -1,6 +1,62 @@
 # Troubleshooting & FAQ
 
-Answers to common questions about streaming quality, caches, desktop audio/windowing, privacy, and Listen-Along sessions.
+Answers to common questions about streaming quality, caches, Wayland + Vulkan Linux, MusicBrainz tagging/OAuth2, Local Folder(s) Mode, Listen-Along sync, desktop audio/windowing, and privacy.
+
+---
+
+## Wayland + Vulkan + Impeller Linux
+
+### What does Kikite require on Linux?
+Starting in `v0.0.85+`, Kikite runs on a native **Wayland + Vulkan + Flutter Impeller** runner with **zero GTK, GLib, OpenGL, EGL, or X11** runtime dependencies:
+- **Compositor:** A Wayland compositor (Hyprland, Sway, Niri, Denial, KDE Plasma Wayland, GNOME Wayland, Cosmic, etc.).
+- **GPU Driver:** A working Vulkan ICD (`vulkan-radeon`, `vulkan-intel`, `nvidia-utils`, `mesa-vulkan-drivers`, etc.) supporting Wayland WSI (`VK_KHR_wayland_surface`).
+- **Audio & Portals:** `libmpv` (bundled in `.AppImage` and installed as a dependency by `.deb`/`.rpm`/`.pkg.tar.zst`) plus `xdg-desktop-portal` for native file pickers and URL launching.
+
+### Custom titlebar or window resizing looks odd on my Linux desktop
+- Toggle **Settings → Appearance → Custom window titlebar (frameless)** off to switch via `xdg-decoration-unstable-v1` to your compositor's native server-side decorations (often preferred on tiling window managers like Hyprland, Sway, or Niri).
+- In frameless mode, Kikite uses a narrow edge resize border so scrollbars near the right edge remain easy to grab, with frame-paced Wayland+Vulkan resizing and clean Vulkan shutdown on window close.
+
+### Where are my saved Linux credentials stored?
+Kikite stores encrypted credentials under your XDG config directory (`~/.config/kikite/`). If you upgraded from an older GTK-based Linux release (`<= v0.0.84`), Kikite automatically migrates your legacy credential vault on first launch.
+
+---
+
+## Local Folder(s) Mode
+
+### Why didn't a file or subfolder appear in Local Folder(s) Mode?
+- Kikite's pure-Dart scanner intentionally skips **hidden dot-files and dot-folders** (names starting with `.`) and **does not follow symlinks** to avoid infinite directory loops.
+- Verify the file extension is supported (`mp3`, `flac`, `m4a`, `mp4`, `alac`, `aac`, `ogg`, `oga`, `opus`, `wav`, `aiff`/`aif`/`aifc`, `ape`, `wv`, `wma`, `webm`, `mka`, `caf`, `dsf`, `dff`).
+- On **Android**, if you moved or recreated a folder after granting Storage Access Framework (`content://`) access, remove and re-add the folder in **Settings → Local Folders** so Android refreshes tree permissions.
+
+### How does sidecar `.lrc` editing work in Local Folder(s) Mode?
+When you save edits in the Lyrics Editor for a local track, Kikite atomically writes `<track-basename>.lrc` (and `.lyricsfile.yaml` when word-synced cues are present) right beside the audio file. Ensure the parent music folder is writable by your user account.
+
+---
+
+## MusicBrainz `[Tagger]` (`tport`) & MetaBrainz OAuth2
+
+### MusicBrainz's green `[Tagger]` button isn't sending releases to Kikite
+1. Open **Onzoku Manager (`/onzoku`) → Tagging & Beets** and confirm the **Browser `[Tagger]` Listener** switch is enabled.
+2. Kikite listens on loopback `127.0.0.1` using Picard's standard port **`8000`** (and automatically tries ports **`8000`–`8004`** if port `8000` is already occupied — for example, if MusicBrainz Picard is running at the same time).
+3. Make sure you opened the MusicBrainz page via Kikite's **Lookup / Seed** link (which appends `?tport=<port>` to the URL so MusicBrainz knows which local port to target), and verify no local firewall or browser privacy extension is blocking requests to `http://127.0.0.1:8000`–`8004`.
+
+### Why does Release / Recording seeding open a temporary `127.0.0.1` page briefly?
+MusicBrainz's Release Editor (`/release/add`) and Standalone Recording (`/recording/create`) forms require HTTP **`POST`** submission for complete tracklists and artist credits. On desktop and mobile, Kikite serves a one-shot auto-submitting local `POST` form on loopback (even if the `[Tagger]` listener is off) that immediately forwards your pre-filled metadata to `https://musicbrainz.org` and shuts down once served.
+
+### MetaBrainz OAuth2 login notes
+- **1-click MetaBrainz OAuth2 PKCE (`S256`)** receives its browser redirect on `http://127.0.0.1:<port>/auth` (trying ports **`8000`–`8004`** automatically).
+- Keep Kikite open until the browser shows **"MusicBrainz login received"**, then return to Kikite.
+- If you are running a custom self-built binary without a bundled `KIKITE_MB_OAUTH_CLIENT_ID`, register a free installed OAuth2 application at [metabrainz.org/profile/applications](https://metabrainz.org/profile/applications) (with redirect URIs `http://127.0.0.1:8000/auth` through `8004`) and enter the Client ID in **Tagging & Beets → MusicBrainz Account**.
+
+---
+
+## Listen-Along Sync & Handoff
+
+### Playback seems slightly out of sync between devices
+- Kikite automatically estimates clock offset via NTP-style RTT sampling, schedules coordinated starts (`startAtMs`), and runs a gentle **PLL micro-sync** playback-rate adjustment to pull small drift smoothly into phase without audible hard seeks.
+- Give playback a few seconds after joining or seeking for the PLL warmup window to settle.
+- If a device still drifts noticeably, check that system clocks aren't wildly skewed and that neither device is on a high-jitter VPN or aggressively throttling background tabs (on Web).
+- **Repeat-One / Repeat-All loops** stay synced across peers automatically; if you want to pull audio playback instantly to your current device or Always-Ready Android TV, use **Listen on this device** from the **Sessions** sheet.
 
 ---
 
@@ -30,13 +86,7 @@ Kikite maintains local caches on native platforms (Android, iOS, macOS, Windows,
 
 ---
 
-## Desktop Window & Audio Tips
-
-### Custom titlebar looks odd or doesn't resize on my Linux desktop
-- Toggle **Settings → Appearance → Custom window titlebar (frameless)** off to use your window manager's native decorations (especially helpful on tiling window managers like Hyprland, Sway, or i3). Restart Kikite if prompted.
-
-### Linux runtime dependencies (`.tar.gz` / building from source)
-- Kikite Desktop on Linux uses `media_kit` (`libmpv`) and GTK 3. If running the tarball or building from source, ensure `mpv` / `libmpv`, `libgtk-3`, and `libsqlite3` are installed on your system. The `.AppImage` bundles its runtime libraries automatically.
+## Desktop Audio, IPC & Discord Tips
 
 ### Audio output device, equalizer filters, or sleep on Desktop
 - Open the **Sessions & Outputs** panel (or **Settings → Playback & Audio**) to select your active audio output device live without restarting Kikite.
@@ -44,9 +94,12 @@ Kikite maintains local caches on native platforms (Android, iOS, macOS, Windows,
 - Enable **Settings → Appearance → Minimize to system tray** to keep playback running in the system tray when closing the window.
 - Enable **Settings → Desktop → Prevent sleep while playing** if your desktop goes to sleep during long listening sessions.
 
+### External bar widget or `kikite-ctl` can't reach Kikite Desktop
+- Confirm Kikite Desktop is running and inspect `ipc.json` (`$XDG_RUNTIME_DIR/kikite/ipc.json` on Linux, `~/Library/Application Support/kikite/ipc.json` on macOS, `%LOCALAPPDATA%\kikite\ipc.json` on Windows). See [[IPC & Desktop Integrations|IPC-and-Desktop-Integrations]] for quick `curl` health checks.
+
 ### Discord Rich Presence isn't showing up
 - **Desktop IPC:** Make sure the Discord desktop app is running (not just Discord in a web browser) and **Settings → Discord → Discord Rich Presence** is enabled.
-- **Mobile / Web / CarPlay / Android Auto:** Local IPC is desktop-only. If you use an **Onzoku** server, enable **Server-Side Discord Presence** in **Onzoku Manager (`/onzoku`) → Discord Presence** so Onzoku broadcasts your status from any device.
+- **Mobile / TV / Web / CarPlay / Android Auto:** Local IPC is desktop-only. If you use an **Onzoku** server, enable **Server-Side Discord Presence** in **Onzoku Manager (`/onzoku`) → Discord Presence** so Onzoku broadcasts your status from any device.
 - **Cover Art on LAN Servers:** Discord's servers cannot fetch images from private LAN IPs (`192.168.x.x`, `localhost`). Set **Cover art source** to `Server` (which automatically falls back to MusicBrainz + Cover Art Archive for LAN servers) or `MusicBrainz`.
 
 ---
@@ -54,7 +107,7 @@ Kikite maintains local caches on native platforms (Android, iOS, macOS, Windows,
 ## Privacy & Temporary Guest Session Cleanup
 
 ### Does Kikite collect telemetry or analytics?
-No. Kikite has **zero telemetry, zero analytics, and zero ad/tracking SDKs**. It connects only to the music servers you explicitly configure, a host server you explicitly join via a Listen-Along invite, and local-network Cast receivers when you cast. See [PRIVACY.md](https://github.com/Pulsar-DT/kikite/blob/main/PRIVACY.md) for full details.
+No. Kikite has **zero telemetry, zero analytics, and zero ad/tracking SDKs**. It connects only to the music servers you explicitly configure, a host server you explicitly join via a Listen-Along invite, optional services you explicitly invoke (such as MusicBrainz or LRCLIB), and local-network Cast receivers when you cast. See [PRIVACY.md](https://github.com/Pulsar-DT/kikite/blob/main/PRIVACY.md) for full details.
 
 ### What happens when I leave a Temporary Guest Listen-Along session?
 - Temporary Guest Mode authenticates using a **session-scoped `guestToken`** held strictly in memory.

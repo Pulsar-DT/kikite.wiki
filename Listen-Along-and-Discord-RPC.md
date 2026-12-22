@@ -27,21 +27,25 @@ When you join an invite link (`kikite://session/<CODE>?server=<url>`) or enter a
 
 ---
 
-## Precision Playback Synchronization
+## Precision Playback Synchronization & Fast Handoff
 
-Listen-Along sessions keep every participant locked to the same beat using:
+Listen-Along sessions keep every participant locked to the same beat with smooth, stutter-free synchronization:
 
-- **NTP-Style Clock Offset Estimation:** Continuously measures clock skew between your device and the host server.
-- **Adaptive RTT-Scheduled `startAtMs` Playback:** Schedules track starts ahead of network round-trip latency so devices start smoothly together instead of stuttering or double-seeking.
-- **Smooth Track-Start & Explicit `seekRevision` Sync:** Track transitions start cleanly without jittery micro-seeks, while explicit mid-song seeks increment `seekRevision` so every listener snaps accurately to the new timestamp.
+- **NTP-Style Clock Offset Estimation:** Continuously measures clock skew between your device and the host server over hardened SSE + heartbeat sync.
+- **Coordinated Start (`startAtMs`):** Schedules track starts ahead of adaptive network round-trip latency so every participant's audio starts in unison instead of stuttering or double-seeking.
+- **PLL Micro-Sync (Phase-Locked Loop):** Continuously measures subtle playhead drift during playback and applies imperceptible playback-rate micro-adjustments around `1.0×` to pull devices smoothly back into phase — eliminating jarring mid-song hard seeks while staying tightly aligned.
+- **Loop-Mode Sync (`Repeat One` & `Repeat All`):** Same-track restarts from **Repeat-One** or single-track **Repeat-All** loops cleanly propagate and resync across all peers so looping tracks never desynchronize or stall at EOF.
+- **Explicit `seekRevision` Sync:** Manual mid-song scrubs increment `seekRevision` so every listener jumps immediately to the new timestamp.
+- **Fast "Listen on this device" Handoff:** Switching active playback to your current phone, desktop, or Always-Ready Android TV target uses a fast-path handoff that transfers the live track and playhead position immediately without waiting for slow session teardown/re-creation cycles.
 
 ---
 
 ## Deep Links (`kikite://` & `onzoku://`)
 
-Kikite registers `kikite://` and `onzoku://` custom URL schemes across **Android, iOS, macOS, Windows, and Linux** (via the bundled `.desktop` + installer script):
+Kikite registers `kikite://` and `onzoku://` custom URL schemes across **Android, iOS, macOS, Windows, and Linux** (via `.desktop` registration and the single-instance socket):
 
 - **Join a Session:** `kikite://session/<CODE>` or `kikite://session/<CODE>?server=https://music.example.com`
+- **Pair a TV / Device:** `kikite://pair/<CODE>?server=https://music.example.com`
 - **QR Code Sharing (Sessions & Shares):** Generate scannable QR codes directly in the **Sessions** sheet and **Public Shares** manager so nearby friends can scan and join or open shared links immediately.
 - Clicking a Discord **Join Listen-Along** button or pasting an invite URL into the Join Session dialog routes directly into the session.
 
@@ -65,4 +69,4 @@ Available on **Windows, macOS, and Linux** when the Discord desktop app is runni
 - **Custom Client ID:** Override the default Discord Application Client ID if desired.
 
 ### 2. Server-Side Discord Gateway Presence (**Onzoku Manager (`/onzoku`) → Discord Presence**)
-When connected to an **Onzoku** server, configure **Server-Side Discord Presence** in **Onzoku Manager (`/onzoku`) → Discord Presence** (via token or QR login). Because Onzoku updates Discord directly on your behalf, your listening status — including track artwork, timestamps, and Listen-Along invites — updates even when listening from **Android, iOS, Web, CarPlay, or Android Auto**.
+When connected to an **Onzoku** server, configure **Server-Side Discord Presence** in **Onzoku Manager (`/onzoku`) → Discord Presence** (via token or QR login). Because Onzoku updates Discord directly on your behalf, your listening status — including track artwork, timestamps, and Listen-Along invites — updates even when listening from **Android, iOS, Android TV, Web, CarPlay, or Android Auto**.
