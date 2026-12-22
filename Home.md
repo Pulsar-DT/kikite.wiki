@@ -1,5 +1,7 @@
 # Welcome to the Kikite Wiki
 
+> 🌐 **Language / 语言:** **English** | **[简体中文文档](https://github.com/Pulsar-DT/kikite/blob/main/docs/zh-CN/README.md)** · **[简体中文 README](https://github.com/Pulsar-DT/kikite/blob/main/README.zh-CN.md)**
+
 **Kikite** (`v0.0.93`) is a unified, cross-platform OpenSubsonic & standalone local-folder music player built with Flutter — designed for **Android, Android TV, iOS, macOS, Windows, Linux (native Wayland + Vulkan + Impeller), Web, Foldables, CarPlay, and Android Auto**, and the official companion frontend for **[Onzoku](https://github.com/Pulsar-DT/onzoku)**.
 
 <p align="center">

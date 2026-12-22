@@ -9,6 +9,7 @@
 - [[IPC & Desktop Integrations|IPC-and-Desktop-Integrations]]
 - [[Themes & Customization|Themes-and-Customization]]
 - [[Troubleshooting & FAQ|Troubleshooting-and-FAQ]]
+- [简体中文文档](https://github.com/Pulsar-DT/kikite/blob/main/docs/zh-CN/README.md)
 
 ---
 
