@@ -1,8 +1,8 @@
 # Themes & Customization
 
-Kikite pairs **10 themes** (**8 curated multi-tone themes** + **Material You** & **Material You AMOLED** dynamic themes), an **Auto Light/Dark system theme pair**, and **6 accent palettes** with **Material Color Utilities (Celebi + Score + HCT)** cover-art palette extraction, desktop window transparency, frameless settings/Onzoku chrome, and a 10-foot Android TV Mode with an ambient karaoke screensaver.
+Kikite pairs **10 themes** (**8 curated multi-tone themes** + **Material You** & **Material You AMOLED** dynamic themes), an **Auto Light/Dark system theme pair**, and **6 accent palettes** with **Material Color Utilities (Celebi + Score + HCT)** cover-art extraction, frameless desktop chrome, window transparency, and system tray controls.
 
-![Kikite Themes: Midnight, Light, Espresso, Sakura and Material You (Dynamic)](https://raw.githubusercontent.com/Pulsar-DT/kikite/main/docs/images/themes-editorial.png)
+![Kikite Themes: Midnight, Light, Espresso, Sakura and Material You (Dynamic)](./images/themes-editorial.png)
 
 ---
 
@@ -83,21 +83,21 @@ output_path = "~/.config/kikite/colors.json"
 
 ---
 
-## Dynamic Album-Art Ambience & Material Color Utilities (Celebi / Score / HCT)
+## Dynamic Album-Art Ambience (Material Color Utilities: Celebi + Score + HCT)
 
-Starting in `v0.0.77+`, Kikite extracts cover-art palettes using Google's **Material Color Utilities (`QuantizerCelebi` + `Score` + perceptual `HCT` color space)** — matching Android's Material You artwork extraction across every platform so cover-tinted backdrops, dominant/secondary accents, and text contrast remain vibrant and readable even on dark, muted, or high-key album covers.
+Kikite extracts cover-art palettes using **Google's Material Color Utilities** (`QuantizerWu` + `QuantizerWsmeans` Celebi quantization, perceptual `Score` ranking, and `HCT` tone mapping in `AmbienceExtractor`) — matching Android 13–15 Media Notification color fidelity (`T82` accent tones on dark surfaces, `T40` on light surfaces, with monochrome protection so black-and-white covers stay crisp and neutral).
 
 Configure global backdrop ambience in **Settings → Appearance → Background ambience**:
 
-- **`Blur`** — Soft, full-bleed color wash derived from the album artwork behind detail and player views.
+- **`Blur`** — Soft, full-bleed HCT-mapped color wash derived from the album artwork behind detail and player views.
 - **`Cover Blur`** — Actual recognizable album cover rendered full-bleed with a smooth Gaussian blur and contrast scrim.
-- **`Gradient`** — Smooth multi-stop gradient derived from the active cover art's dominant and secondary HCT colors.
+- **`Gradient`** — Smooth multi-stop gradient derived from the active cover art's dominant and secondary colors.
 - **`Solid`** — Clean solid surface tinted from the cover palette.
 - **`None`** — Pure theme surface with no artwork tinting.
 
 ### Per-Preset & Full-Bleed Edge-to-Edge Backdrops
 
-Inside the [[Visual Layout Editor|Player-Layouts-and-Editor]], each modular player preset can independently override:
+Inside the [Visual Layout Editor](./player-layouts-and-editor.md), each modular player preset can independently override:
 - **Background Mode (`bgMode`):** `theme`, `cover_blur` (with adjustable `bgBlur` sigma `0–48`), `ambient_blur`, `ambient_gradient`, `cover_dominant`, `cover_secondary`, or `static_color` (with configurable `bgScrim` `0.0–0.9`).
 - **Surface Mode (`surfaceMode`):** `theme`, `cover_tinted`, `transparent`, or `static_color`.
 - **Accent & Foreground Modes:** Follow the app theme, dynamically track `cover_dominant` / `cover_secondary`, or lock to a custom hex color (`auto` contrast foreground ensures text stays readable over any artwork).
@@ -105,42 +105,32 @@ Inside the [[Visual Layout Editor|Player-Layouts-and-Editor]], each modular play
 
 ---
 
-## Desktop Window Chrome, Transparency & System Tray
+## Desktop Window Chrome, Transparency, Tray & Mini-Player
 
-### Frameless Shell, Settings & Onzoku Manager Chrome
+### Custom Frameless vs. Native Titlebar
 
 On **Linux, macOS, and Windows**, navigate to **Settings → Appearance → Custom window titlebar (frameless)**:
 
-- **Enabled (Custom Frameless Titlebar):** Flush, Fitts'-law window controls integrated directly into Kikite's top chrome across the main app shell, standalone **Settings**, and **Onzoku Manager (`/onzoku`)**, with aligned titlebars and smooth edge resizing on Windows (Win32 DWM), macOS, and Linux (native Wayland `xdg-decoration-unstable-v1`).
-- **Disabled (Native Titlebar):** Uses your operating system or window manager's standard server-side titlebar and window decorations.
+- **Enabled (Custom Frameless Titlebar):** Flush, Fitts'-law window controls integrated across the main shell, **Settings**, and **Onzoku Manager** screens, with smooth edge resizing on Windows (Win32 DWM), macOS, and Linux (native Wayland `xdg-decoration-unstable-v1` + narrow resize border that preserves scrollbar access).
+- **Disabled (Native Titlebar):** Uses your operating system or window manager's standard titlebar and window decorations.
 
 > If Kikite prompts you after toggling this setting, restart the app to apply the new window chrome cleanly.
 
-### Desktop Window Transparency
+### Desktop Window Transparency & Opacity Slider
 
 On Linux, macOS, and Windows, enable **Settings → Appearance → Transparent window** to make window surfaces translucent (compatible with any theme and OS compositor blur) and adjust **Window opacity** from **`20%` to `95%`**.
 
-### System Tray & Always-On-Top Mini-Player
+### System Tray & Swipe-Down Collapsible Mini-Player
 
-- **Minimize to system tray** (**Settings → Appearance**): Keeps Kikite running in the system tray when closing the window (including native Wayland StatusNotifier tray support on Linux), with quick tray menu controls for playback and restoring the window.
-- **Always-On-Top Mini-Player:** Toggle compact Mini-Player mode from the desktop window controls or tray to keep artwork and transport controls floating above other windows.
-
----
-
-## 10-Foot Android TV Mode & Ambient Karaoke Screensaver
-
-Kikite includes a living-room **10-Foot TV Mode** tuned for **Android TV, Google TV, and Fire TV** (and manually toggleable on any desktop, tablet, phone, or web client via **Settings → Appearance → TV / 10-Foot Mode**):
-
-![Kikite 10-Foot Android TV Mode and Ambient Karaoke Screensaver](https://raw.githubusercontent.com/Pulsar-DT/kikite/main/docs/images/tv-mode.png)
-
-- **Ambient Karaoke Screensaver:** After the configured **Screensaver Delay** (`Off`, `15s`, `20s`, `30s`, `60s`; default `20s`) in **TV Settings**, transport controls gently fade away to showcase full-screen album-art ambience, real-time synced karaoke lyrics, and an optional audio visualizer.
-- **OLED Burn-In Pixel Shift:** Enable **OLED Burn-In Pixel Shift** in **TV Settings** to smoothly drift Now Playing elements across the screen while the screensaver is active, protecting OLED panels during long album sessions.
-- **1080p & 4K Living-Room Polish:** Large D-pad focus rings, horizontal artwork shelves, collapsible navigation rail, and instant QR pairing with Onzoku servers.
+- **Minimize to system tray** (**Settings → Appearance**): Keeps Kikite running in the system tray when closing the window — using a native **Wayland StatusNotifierItem (SNI)** tray on Linux, plus native tray menus on macOS and Windows.
+- **Always-On-Top Mini-Player:** Toggle compact floating Mini-Player mode from the desktop window controls or tray to keep artwork and transport controls above other windows.
+- **Swipe-Down Collapsible Mini-Player:** Swipe down on the in-app bottom mini-player to collapse/dismiss playback silently; when the queue becomes empty, the mini-player collapses automatically.
 
 ---
 
-## Foldables & High-Resolution Displays
+## Foldables, 10-Foot TV Mode & High-Resolution Displays
 
+- **10-Foot TV Mode:** Toggle **Settings → Appearance → TV / 10-Foot Mode** (`Auto`, `On`, `Off`) to switch between standard UI and the Leanback D-pad interface on any device.
 - **Foldable Support (`MediaQuery.displayFeaturesOf`):** Automatically adapts to **Book mode** (hinge-aligned split panes in Expanded Player and Server Admin) and **Tabletop / Flex mode** (artwork/lyrics on the upper half, controls on the lower half).
 - **4K / HiDPI `AppScale`:** Automatically scales UI density smoothly from `1.0×` (`<= 1280px`) up to `1.55×` on 4K (`3840px+`) monitors.
 - **Ultra-Narrow & Ultra-Wide:** Dedicated layout polish for cover screens (`< 340dp`) and ultra-wide displays (`>= 1920dp`).

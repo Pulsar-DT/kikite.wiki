@@ -2,7 +2,7 @@
 
 Kikite's **Modular Player Layout Engine v2** lets you design, customize, preview, and share your exact Now Playing experience. Configure layouts in **Settings → Player Layouts** or tap the edit action directly from the Expanded Player.
 
-![Kikite Mobile Portrait Layouts Showcase](https://raw.githubusercontent.com/Pulsar-DT/kikite/main/docs/images/mobile-layouts-showcase.png)
+![Kikite Mobile Portrait Layouts Showcase](./images/mobile-layouts-showcase.png)
 
 ---
 
@@ -19,11 +19,11 @@ You can edit both buckets inside the same preset and switch between them in the 
 
 ## 10 Built-In Default Presets
 
-Kikite ships with **10 curated default presets** (each with tuned Portrait and Landscape layouts) plus two shared helper sub-layouts (`_Lyrics` and `_Queue`):
+Kikite ships with **10 curated default presets** (each with tuned Portrait and Landscape layouts) plus shared helper sub-layouts (`_Lyrics` and `_Queue`):
 
 | Preset | Style & Best For |
 |---|---|
-| **`Immersive`** | Default ambient player with full-bleed cover-art gradient ambience, crisp rounded artwork, inline audio specs, and distraction-free transport controls. |
+| **`Immersive`** | Default ambient player with full-bleed cover-art gradient ambience, crisp rounded artwork, inline audio specs, collapsible side panel, and distraction-free transport controls. |
 | **`Lumina`** | Borderless ambient lyrics experience pairing dynamic cover-art ambience with real-time synced lyrics, volume slider, and one-tap `_Queue` switching. |
 | **`Pulse`** | Modern portrait-forward layout combining bold artwork, waveform/pill seekbar, inline ratings, and quick-access controls. |
 | **`Horizon`** | Balanced multi-panel split dashboard pairing cover art, audio signal path, spotlight lyrics, and quick actions. |
@@ -34,9 +34,9 @@ Kikite ships with **10 curated default presets** (each with tuned Portrait and L
 | **`Console`** | Studio workstation featuring an AudioMotion-inspired heat-gradient LED spectrum analyzer, live 10-band parametric EQ, Audio Specs, and docked Queue. |
 | **`Turntable`** | Vinyl lounge layout placing spinning vinyl artwork inside a radial audio visualizer with spotlight lyrics and an ambient clock. |
 
-![Kikite Console Layout](https://raw.githubusercontent.com/Pulsar-DT/kikite/main/docs/images/layout-console.png)
+![Kikite Console Layout](./images/layout-console.png)
 
-![Kikite Turntable Layout](https://raw.githubusercontent.com/Pulsar-DT/kikite/main/docs/images/layout-turntable.png)
+![Kikite Turntable Layout](./images/layout-turntable.png)
 
 ### Sub-Layouts (`_Lyrics` & `_Queue`)
 
@@ -53,7 +53,7 @@ Every modular layout is composed from **23 rearrangeable modules** organized int
 
 ### Media
 1. **`artwork` (Album Artwork)** — Supports `contain`/`cover` fit, shapes (`rounded`, `square`, `circle`, `vinyl` with spinning animation), edge fades (`none`, `bottom`, `radial`), and elevated shadow.
-2. **`visualizer` (Audio Visualizer)** — Full per-tile `VisualizerConfig` override (7 styles, 3 color modes, 12–1024 bands, sensitivity, smoothing, bar gap, peak hold, reflection).
+2. **`visualizer` (Audio Visualizer)** — Full per-tile `VisualizerConfig` override (volume-invariant on all platforms; 7 styles, 3 color modes, 12–1024 bands, sensitivity, smoothing, bar gap, peak hold, reflection).
 3. **`spacer` (Spacer / Backdrop)** — Visual spacing or backdrop panel (`empty`, `divider_h`, `divider_v`, `glass_card`).
 
 ### Info
@@ -64,7 +64,7 @@ Every modular layout is composed from **23 rearrangeable modules** organized int
 8. **`clock` (Ambient Clock)** — Live clock with 12h/24h toggle (`clock24h`) and optional date display (`clockShowDate`).
 
 ### Controls
-9. **`seekbar` (Seekbar)** — 4 visual styles (`slider`, `thick_pill`, `waveform`, `minimal_line`), timestamp positioning (`below`, `inline`, `above`, `hidden`), and elapsed vs. remaining time toggle.
+9. **`seekbar` (Seekbar)** — 4 visual styles (`slider`, `thick_pill`, `waveform`, `minimal_line`), timestamp positioning (`below`, `inline`, `above`, `hidden`), elapsed vs. remaining time toggle, **desktop hover scrub preview** (showing exact hovered timestamp before clicking), **audiobook/long-form bookmark ticks**, and **A-B loop brackets** when A-B looping is active.
 10. **`playbackButtons` (Playback Buttons)** — Configurable button sets (`play_only`, `prev_play_next`, `full_5`, `with_skip15`), play button styles (`filled_circle`, `white_circle`, `squircle`, `plain_icon`, `outlined`), spacing (`spread`, `clustered`), and button scale (`0.7×`–`1.5×`).
 11. **`volumeSlider` (Volume Slider)** — Horizontal or vertical orientation, styles (`slider`, `thick_pill`, `compact`), and optional mute/volume icons.
 12. **`transport` (Now Playing & Transport)** — All-in-one compact transport module with optional scrubber, volume, and shuffle/repeat overrides.
@@ -78,8 +78,8 @@ Every modular layout is composed from **23 rearrangeable modules** organized int
 
 ### Panels
 18. **`lyrics` (Synced Lyrics)** — Modes (`scrolling`, `spotlight`, `caption`), alignment (`left`, `center`, `right`), karaoke word-sync toggle, scale (`0.7×`–`1.5×`), top/bottom edge fade, tap action (`seek` or `open_lyrics`), optional tabbed `Queue | Lyrics` switcher (`showQueueTab`) with independent **Lyrics tab background** (`lyricsBackgroundStyle`), and **Hide background in fullscreen** (`hideBgInFullscreen`, enabled by default).
-19. **`queue` (Queue)** — Powered by the unified `SharedQueueList` with drag-to-reorder, 1-tap remove, swipe-to-dismiss, and compact row density.
-20. **`equalizer` (10-Band Equalizer)** — Live interactive 10-band parametric EQ panel.
+19. **`queue` (Queue)** — Powered by the unified `SharedQueueList` with drag-to-reorder, 1-tap remove, swipe-to-dismiss, and configurable row density.
+20. **`equalizer` (10-Band Equalizer)** — Live interactive 10-band parametric EQ & preamp panel.
 21. **`sessions` (Listening Sessions & Outputs)** — Live Listen-Along session & audio output switcher panel.
 22. **`library` (Library & Search Browser)** — Docked library/search browser panel inside the player workspace.
 23. **`albumTracklist` (Album Tracklist)** — Tracklist for the currently playing album.
@@ -95,10 +95,11 @@ The Visual Editor supports **1×, 2×, 3×, and 4× snap grid density**:
 - Every tile stores exact normalized relative coordinates (`normX`, `normY`, `normW`, `normH` in `0.0..1.0`) alongside backward-compatible grid spans.
 - **Switching grid density never shifts existing tiles** — you can place major panels at `1×` and then switch to `2×` or `4×` to fine-tune buttons, dividers, or overlays without disturbing anything already on the canvas.
 
-### Overlapping Tiles, Z-Order & Full-Bleed
+### Overlapping Tiles, Z-Order, Auto-Hide & Full-Bleed
 
 - **Overlapping (`allowOverlap`)** & **Z-Order (`zIndex`)**: Layer tiles on top of each other (for example, placing `artwork` with `artShape: vinyl` centered over a `radial` `visualizer`, or floating a `layoutSwitch` button over artwork).
 - **Full-Bleed (`bleed`)**: Allow a tile to ignore canvas padding and extend edge-to-edge across the viewport.
+- **Inactivity Auto-Hide & Collapsible Panels:** Optionally fade controls on idle and let adjacent tiles expand cleanly when a side panel hides.
 - **Canvas Tokens**: Customize `canvasPadding` (`0–40`), `tileGap` (`0–28`), and `tileRadius` (`0–28`) per preset.
 
 ### Universal Per-Tile Colors, Surfaces & Icons
@@ -149,7 +150,16 @@ When editing a layout directly in the Visual Layout Editor:
 
 ---
 
+## Expanded Player Gestures, Desktop Mini-Player & Drag-and-Drop
+
+- **Expanded Player Artwork Touch Gestures:** Swipe left/right across the expanded player artwork to skip to the next or previous track, and double-tap the left or right half of the artwork to seek **`-10s` / `+10s`** instantly.
+- **Seekbar Hover Preview, Bookmark Ticks & A-B Loop Brackets:** Hover over the seekbar on desktop to preview the target timestamp before seeking; active long-form bookmarks appear as tick marks along the bar, and active A-B loops highlight the repeated phrase with visible A-B brackets.
+- **Dedicated Compact Desktop Mini-Player Surface:** Switch into a standalone compact desktop mini-player window (**~340×480**, resizing cleanly down to an **ultra-compact strip at 300×180**) featuring an **always-on-top pin** toggle, full transport controls, and a slide-out **Up Next** drawer.
+- **Desktop Drag-and-Drop:** Drag tracks and albums directly from library lists, album pages, or search results onto the **docked Queue** or **sidebar playlists** to enqueue or add them without opening context menus.
+
+---
+
 ## Import, Export & Syncing Presets
 
 - **Account Sync (Onzoku):** Your custom presets and active layout selection automatically sync to your Onzoku user profile across devices.
-- **Clipboard Sharing (Base64 / JSON):** Export any preset to your clipboard as a cycle-safe, compact `kikite-layout:v1:<base64>` string (or raw JSON) and import presets shared by other Kikite users directly in **Settings → Player Layouts**.
+- **Clipboard Sharing (Base64 / JSON):** One-click copy and paste of any preset via the layout clipboard as a cycle-safe, compact `kikite-layout:v1:<base64>` string (or raw JSON) directly inside **Settings → Player Layouts**.

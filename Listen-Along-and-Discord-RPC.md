@@ -1,8 +1,8 @@
 # Listen-Along Sessions & Discord Rich Presence
 
-Kikite supports real-time multi-device playback handoff, **Federated Listen-Along** across separate Onzoku servers, **Temporary Guest Listen-Along** with zero account setup, and both **Local Desktop** and **Server-Side Discord Rich Presence**.
+Kikite supports real-time multi-device playback handoff, **Federated Listen-Along** across separate Onzoku servers, **Temporary Guest Listen-Along** with zero account setup, precision **PLL micro-sync**, and both **Local Desktop** and **Server-Side Discord Rich Presence**.
 
-![Federated Listen-Along Sessions](https://raw.githubusercontent.com/Pulsar-DT/kikite/main/docs/images/modular-sessions.png)
+![Federated Listen-Along Sessions](./images/modular-sessions.png)
 
 ---
 
@@ -27,22 +27,22 @@ When you join an invite link (`kikite://session/<CODE>?server=<url>`) or enter a
 
 ---
 
-## Precision Playback Synchronization & Fast Handoff
+## Precision Playback Synchronization
 
-Listen-Along sessions keep every participant locked to the same beat with smooth, stutter-free synchronization:
+Listen-Along sessions keep every participant — across Linux, macOS, Windows, Android, iOS, TV, and Web — locked to the exact same beat:
 
-- **NTP-Style Clock Offset Estimation:** Continuously measures clock skew between your device and the host server over hardened SSE + heartbeat sync.
-- **Coordinated Start (`startAtMs`):** Schedules track starts ahead of adaptive network round-trip latency so every participant's audio starts in unison instead of stuttering or double-seeking.
-- **PLL Micro-Sync (Phase-Locked Loop):** Continuously measures subtle playhead drift during playback and applies imperceptible playback-rate micro-adjustments around `1.0×` to pull devices smoothly back into phase — eliminating jarring mid-song hard seeks while staying tightly aligned.
-- **Loop-Mode Sync (`Repeat One` & `Repeat All`):** Same-track restarts from **Repeat-One** or single-track **Repeat-All** loops cleanly propagate and resync across all peers so looping tracks never desynchronize or stall at EOF.
-- **Explicit `seekRevision` Sync:** Manual mid-song scrubs increment `seekRevision` so every listener jumps immediately to the new timestamp.
-- **Fast "Listen on this device" Handoff:** Switching active playback to your current phone, desktop, or Always-Ready Android TV target uses a fast-path handoff that transfers the live track and playhead position immediately without waiting for slow session teardown/re-creation cycles.
+- **NTP-Style Clock Offset Estimation:** Continuously measures clock skew and network round-trip time (RTT) between your device and the host server.
+- **Coordinated Start (`startAtMs`):** Schedules track transitions and join starts ahead of network RTT so all devices begin playing together smoothly instead of double-seeking or stuttering.
+- **PLL Micro-Sync (Phase-Locked Loop):** Continuously absorbs subtle sub-second clock drift using gentle, inaudible playback-rate micro-adjustments — keeping listeners phase-locked without jarring mid-song seeks or audio hiccups.
+- **Loop Sync:** Synchronizes `Repeat-One` and `Repeat-All` same-track restarts cleanly across every participant in the session.
+- **Explicit `seekRevision` Sync:** Explicit mid-song seeks increment `seekRevision` so every listener snaps accurately to the new timestamp, backed by a hardened SSE watchdog and heartbeat recovery for patchy mobile/Wi-Fi links.
+- **Fast "Listen on this device" (Listen Here):** Switch active playback output to your current phone, desktop, or Always-Ready TV target with near-instant handoff and clean leave/transfer semantics.
 
 ---
 
 ## Deep Links (`kikite://` & `onzoku://`)
 
-Kikite registers `kikite://` and `onzoku://` custom URL schemes across **Android, iOS, macOS, Windows, and Linux** (via `.desktop` registration and the single-instance socket):
+Kikite registers `kikite://` and `onzoku://` custom URL schemes across **Android, iOS, macOS, Windows, and Linux** (via single-instance `$XDG_RUNTIME_DIR/kikite.instance.sock` forwarding on Linux):
 
 - **Join a Session:** `kikite://session/<CODE>` or `kikite://session/<CODE>?server=https://music.example.com`
 - **Pair a TV / Device:** `kikite://pair/<CODE>?server=https://music.example.com`
